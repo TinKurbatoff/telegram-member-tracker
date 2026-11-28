@@ -1,0 +1,16 @@
+[Unit]
+Description=Telegram group join/leave tracker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tg-tracker
+EnvironmentFile=/opt/tg-tracker/.env
+ExecStart=/usr/bin/python3 /opt/tg-tracker/bot.py run
+Restart=always
+RestartSec=5
+User=tgtracker
+
+[Install]
+WantedBy=multi-user.target
